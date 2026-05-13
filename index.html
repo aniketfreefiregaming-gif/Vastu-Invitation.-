@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gruha Pravesh Invitation</title>
+    <style>
+        :root {
+            --cream: #fdfaf1;
+            --gold: #b38728;
+            --olive: #92937d;
+            --text-dark: #2c2c2c;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+        }
+
+        /* Language Choice Screen */
+        #choice-screen {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+        }
+
+        .lang-btn {
+            padding: 15px 40px;
+            margin: 10px;
+            border: 2px solid var(--gold);
+            background: transparent;
+            color: var(--gold);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .lang-btn:hover {
+            background: var(--gold);
+            color: black;
+        }
+
+        /* Main Site Layout (Based on 1000389968.jpg) */
+        #main-site {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Header Navigation */
+        .top-nav {
+            display: flex;
+            justify-content: flex-end;
+            padding: 20px 40px;
+            gap: 30px;
+            background-color: white;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--gold);
+            font-weight: bold;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        /* Main Sections */
+        .hero-section {
+            display: flex;
+            background-color: white;
+            min-height: 500px;
+        }
+
+        .hero-image {
+            flex: 1;
+            background: url('YOUR_IMAGE_PATH_OR_1000389968_LEFT_PART.jpg') no-repeat center;
+            background-size: cover;
+        }
+
+        .hero-text {
+            flex: 1;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Ceremony Grid */
+        .ceremony-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background-color: #f7f3e8;
+            padding: 40px;
+            border-top: 1px solid #ddd;
+        }
+
+        .ceremony-content {
+            padding: 20px;
+        }
+
+        .journey-section {
+            background-color: var(--olive);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 800px;
+            margin: 30px auto;
+        }
+
+        .circle-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 2px solid white;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section, .ceremony-row { grid-template-columns: 1fr; flex-direction: column; }
+            .photo-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="choice-screen">
+        <button class="lang-btn" onclick="startApp('marathi')">MARATHI</button>
+        <button class="lang-btn" onclick="startApp('english')">ENGLISH</button>
+    </div>
+
+    <div id="main-site">
+        <nav class="top-nav">
+            <!-- Functional Links as requested -->
+            <a href="tel:+919021761646" class="nav-link">Contact</a>
+            <a href="https://maps.google.com/?q=Nigdi+Pune" target="_blank" class="nav-link">Location</a>
+        </nav>
+
+        <section class="hero-section">
+            <div class="hero-image">
+                <!-- Interior photo from 1000389968.jpg goes here -->
+            </div>
+            <div class="hero-text">
+                <h1 id="welcome-msg">Welcome to Our New Home!</h1>
+                <p id="address-msg">Gemini 213, near the A Journey.</p>
+                <p>Requesting the honor of your presence to share in our new beginning.</p>
+            </div>
+        </section>
+
+        <section class="ceremony-row">
+            <div class="ceremony-img">
+                <!-- Illustration from 1000389968.jpg -->
+            </div>
+            <div class="ceremony-content">
+                <h2 style="color: var(--gold);">The Ceremony</h2>
+                <p id="date-text">May 24, 2026</p>
+                <p id="time-text">Puja: 10:00 a.m. to 1 p.m.</p>
+            </div>
+        </section>
+
+        <section class="journey-section">
+            <h3>Our Journey</h3>
+            <p>House hunting and innovating photos</p>
+            <div class="photo-grid">
+                <!-- Circular photo placeholders from 1000389968.jpg -->
+                <div class="circle-img"></div>
+                <div class="circle-img"></div>
+                <div class="circle-img"></div>
+                <div class="circle-img"></div>
+                <div class="circle-img"></div>
+                <div class="circle-img"></div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div>Connect With Us</div>
+            <div style="font-size: 1.2rem;">📞 +91 90217 61646</div>
+        </footer>
+    </div>
+
+    <script>
+        function startApp(lang) {
+            document.getElementById('choice-screen').style.display = 'none';
+            document.getElementById('main-site').style.display = 'block';
+
+            if(lang === 'marathi') {
+                document.getElementById('welcome-msg').innerText = "आमच्या नवीन घरी आपले स्वागत आहे!";
+                document.getElementById('address-msg').innerText = "जेमिनी २१३, 'ए जर्नी' जवळ.";
+                document.getElementById('date-text').innerText = "२४ मे, २०२६";
+                document.getElementById('time-text').innerText = "पूजा: सकाळी १०:०० ते दुपारी १:००";
+            }
+        }
+    </script>
+</body>
+</html>
